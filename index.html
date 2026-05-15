@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Idioms Practice</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Nunito',sans-serif;background:#F5F0EB;min-height:100vh;color:#2C2826}
+#app{max-width:480px;margin:0 auto;padding:20px 16px;min-height:100vh}
+h1{font-family:'DM Serif Display',Georgia,serif;font-size:30px;font-weight:400;letter-spacing:-0.5px;margin-bottom:6px}
+.sub{color:#8A8078;font-size:15px;margin-bottom:28px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mode-btn{background:#fff;border:2px solid #EDE7DF;border-radius:16px;padding:22px 16px;cursor:pointer;text-align:left;transition:all .2s;position:relative;overflow:hidden}
+.mode-btn:hover{border-color:#C4B8AA;transform:translateY(-2px)}
+.mode-emoji{font-size:30px;margin-bottom:10px}
+.mode-title{font-weight:700;font-size:17px;margin-bottom:4px}
+.mode-desc{font-size:13px;color:#8A8078}
+.best-badge{position:absolute;top:12px;right:12px;background:#EDF7ED;color:#4CAF50;font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px}
+.topbar{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.back-btn{background:none;border:none;cursor:pointer;font-size:22px;color:#8A8078;padding:4px 8px}
+.topbar-label{font-weight:700;font-size:18px}
+.progress-track{background:#EDE7DF;border-radius:6px;height:6px;overflow:hidden;margin-bottom:8px}
+.progress-fill{height:100%;background:linear-gradient(90deg,#E85D3A,#D4940A,#4CAF50);border-radius:6px;transition:width .4s ease}
+.counter{text-align:center;margin-top:20px;font-size:14px;color:#B0A898}
+.card-wrap{display:flex;justify-content:center;margin:24px 0}
+.flip-card{width:100%;max-width:400px;min-height:260px;border-radius:20px;padding:32px 28px;cursor:pointer;transition:all .3s;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.card-phrase{font-family:'DM Serif Display',Georgia,serif;font-size:26px;margin-bottom:12px}
+.card-tap{font-size:13px;color:#B0A898}
+.card-meaning{font-size:18px;font-weight:700;margin-bottom:10px}
+.card-ex-en{font-size:15px;font-style:italic;color:#5A5550;margin-bottom:6px;line-height:1.5}
+.card-ex-ru{font-size:13px;color:#8A8078}
+.btn-row{display:flex;gap:12px;justify-content:center}
+.btn{padding:12px 24px;border-radius:14px;font-size:15px;font-family:'Nunito',sans-serif;font-weight:700;cursor:pointer;border:none;transition:all .15s}
+.btn:active{transform:scale(0.97)}
+.btn-dark{background:#2C2826;color:#fff}
+.btn-outline{background:#fff;color:#2C2826;border:2px solid #EDE7DF}
+.btn-green{background:#E6F5EF;color:#1A9E75}
+.btn-red{background:#F5E6E6;color:#C0392B}
+.btn-full{width:100%;padding:14px;font-size:16px}
+.quiz-card{background:#fff;border-radius:20px;border:2px solid #EDE7DF;padding:28px 24px;margin-top:20px;text-align:center}
+.quiz-hint{font-size:13px;color:#8A8078;margin-bottom:12px}
+.quiz-q{font-size:18px;font-weight:700;line-height:1.5;margin-bottom:24px}
+.quiz-opts{display:flex;flex-direction:column;gap:10px}
+.quiz-opt{padding:14px 18px;border-radius:14px;font-size:16px;font-weight:600;cursor:pointer;border:2px solid #EDE7DF;background:#FAFAF8;text-align:left;transition:all .2s;font-family:'Nunito',sans-serif}
+.quiz-opt.correct{background:#EDF7ED;border-color:#4CAF50;color:#2E7D32}
+.quiz-opt.wrong{background:#FDECEC;border-color:#C0392B;color:#C0392B}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.match-col{display:flex;flex-direction:column;gap:8px}
+.match-btn{padding:14px 12px;border-radius:14px;font-size:14px;cursor:pointer;border:2px solid #EDE7DF;background:#fff;text-align:left;transition:all .2s;font-family:'Nunito',sans-serif;line-height:1.4}
+.match-btn.sel{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,#fff)}
+.match-btn.done{background:#F5F2EE;color:#C4B8AA;text-decoration:line-through;cursor:default}
+.match-btn.wrong-flash{border-color:#C0392B;background:#FDECEC}
+.match-btn.right-col{font-size:13px}
+.input-field{width:100%;padding:12px 16px;border-radius:12px;font-size:16px;border:2px solid #EDE7DF;background:#FAFAF8;font-family:'Nunito',sans-serif;outline:none;box-sizing:border-box}
+.input-field:focus{border-color:#C4B8AA}
+.input-field.correct{border-color:#4CAF50;background:#EDF7ED}
+.input-field.wrong{border-color:#C0392B;background:#FDECEC}
+.result-wrap{text-align:center;padding-top:40px}
+.result-emoji{font-size:56px;margin-bottom:16px}
+.result-title{font-family:'DM Serif Display',Georgia,serif;font-size:26px;font-weight:400;margin-bottom:12px}
+.result-score{font-size:48px;font-weight:700;margin-bottom:4px}
+.result-sub{font-size:15px;color:#8A8078;margin-bottom:32px}
+.gap-sentence{font-family:'DM Serif Display',Georgia,serif;font-size:22px;line-height:1.5;margin-bottom:6px}
+.answer-reveal{font-size:14px;color:#C0392B;margin-top:10px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const IDIOMS=[
+{phrase:"be into (something)",meaning:"быть увлечённым чем-то, интересоваться",exEn:"I'm really into photography.",exRu:"Я очень увлекаюсь фотографией.",color:"#E85D3A",light:"#FEF0EC"},
+{phrase:"go through a phase",meaning:"проходить через период (часто временное состояние)",exEn:"She went through a phase of loving punk music.",exRu:"У неё был период увлечения панк-музыкой.",color:"#3A8FD6",light:"#EBF4FC"},
+{phrase:"start from scratch",meaning:"начинать с нуля, без готовой базы",exEn:"We had to start from scratch after the move.",exRu:"Нам пришлось начать всё с нуля после переезда.",color:"#4CAF50",light:"#EDF7ED"},
+{phrase:"turn one's life around",meaning:"полностью изменить жизнь к лучшему",exEn:"He turned his life around after changing schools.",exRu:"Он полностью изменил свою жизнь после смены школы.",color:"#7B5CB7",light:"#F2EEFB"},
+{phrase:"hit rock bottom",meaning:"достигнуть самого плохого момента в жизни",exEn:"After losing his job, he hit rock bottom.",exRu:"После потери работы он оказался на самом дне.",color:"#D4940A",light:"#FDF6E3"},
+{phrase:"drop everything",meaning:"бросить всё и срочно заняться чем-то другим",exEn:"I dropped everything to help my friend.",exRu:"Я всё бросил, чтобы помочь другу.",color:"#1A9E75",light:"#E6F5EF"}
+];
+const $=id=>document.getElementById(id);
+const shuffle=a=>[...a].sort(()=>Math.random()-.5);
+const app=$('app');
+let scores={};
+
+function renderMenu(){
+const modes=[
+{id:'flashcards',icon:'🃏',title:'Flashcards',desc:'Переворачивай карточки'},
+{id:'match',icon:'🔗',title:'Match',desc:'Соедини пары'},
+{id:'fillblank',icon:'✏️',title:'Fill the gap',desc:'Вставь пропущенное'},
+{id:'quiz',icon:'🧠',title:'Quiz',desc:'Выбери правильный ответ'}
+];
+app.innerHTML=`
+<div style="text-align:center;margin-bottom:28px">
+<h1>Useful idioms & expressions</h1>
+<p class="sub">6 phrases — 4 ways to practise</p>
+</div>
+<div class="modes">${modes.map(m=>`
+<div class="mode-btn" data-mode="${m.id}">
+${scores[m.id]!==undefined?`<div class="best-badge">best: ${scores[m.id]}%</div>`:''}
+<div class="mode-emoji">${m.icon}</div>
+<div class="mode-title">${m.title}</div>
+<div class="mode-desc">${m.desc}</div>
+</div>`).join('')}</div>`;
+app.querySelectorAll('.mode-btn').forEach(b=>b.addEventListener('click',()=>{
+const mode=b.dataset.mode;
+if(mode==='flashcards')renderFlashcards();
+else if(mode==='match')renderMatch();
+else if(mode==='fillblank')renderFillBlank();
+else if(mode==='quiz')renderQuiz();
+}));
+}
+
+function topBarHTML(label,progress){
+return`<div class="topbar"><button class="back-btn" id="goBack">←</button><span class="topbar-label">${label}</span></div>
+<div class="progress-track"><div class="progress-fill" style="width:${Math.round(progress*100)}%"></div></div>`;
+}
+function counterHTML(c,t){return`<div class="counter">${c} / ${t}</div>`;}
+function attachBack(){$('goBack').addEventListener('click',renderMenu);}
+
+function resultHTML(title,correct,total,label){
+const pct=Math.round(correct/total*100);
+const emoji=pct>=80?'🎉':pct>=50?'👍':'💪';
+const col=pct>=80?'#1A9E75':pct>=50?'#D4940A':'#E85D3A';
+return`<div class="result-wrap">
+<div class="result-emoji">${emoji}</div>
+<div class="result-title">${title}</div>
+<div class="result-score" style="color:${col}">${label?correct+'/'+total:pct+'%'}</div>
+<div class="result-sub">${label||correct+' out of '+total+' correct'}</div>
+<div class="btn-row">
+<button class="btn btn-dark" id="retry">Try again</button>
+<button class="btn btn-outline" id="toMenu">Menu</button>
+</div></div>`;
+}
+
+// ─── FLASHCARDS ───
+function renderFlashcards(){
+let deck=shuffle(IDIOMS),idx=0,flipped=false,known=0;
+function draw(){
+if(idx>=deck.length){
+scores.flashcards=Math.max(scores.flashcards||0,Math.round(known/deck.length*100));
+app.innerHTML=resultHTML('Flashcards done!',known,deck.length);
+$('retry').addEventListener('click',renderFlashcards);
+$('toMenu').addEventListener('click',renderMenu);
+return;
+}
+const c=deck[idx];
+app.innerHTML=topBarHTML('Flashcards',idx/deck.length)+`
+<div class="card-wrap">
+<div class="flip-card" id="flipCard" style="background:${flipped?c.light:'#fff'};border:2px solid ${flipped?c.color:'#EDE7DF'}">
+${!flipped?`<div class="card-phrase" style="color:${c.color}">${c.phrase}</div><div class="card-tap">tap to flip</div>`
+:`<div class="card-meaning">${c.meaning}</div><div class="card-ex-en">${c.exEn}</div><div class="card-ex-ru">${c.exRu}</div>`}
+</div></div>
+${flipped?`<div class="btn-row"><button class="btn btn-red" id="again">Ещё учу 🔄</button><button class="btn btn-green" id="got">Знаю ✓</button></div>`:''}
+${counterHTML(idx+1,deck.length)}`;
+attachBack();
+$('flipCard').addEventListener('click',()=>{flipped=!flipped;draw();});
+if(flipped){
+$('again').addEventListener('click',()=>{flipped=false;idx++;draw();});
+$('got').addEventListener('click',()=>{flipped=false;known++;idx++;draw();});
+}
+}
+draw();
+}
+
+// ─── MATCH ───
+function renderMatch(){
+const s=shuffle(IDIOMS);
+let left=shuffle(s.map((it,i)=>({id:i,text:it.phrase,color:it.color})));
+let right=shuffle(s.map((it,i)=>({id:i,text:it.meaning})));
+let selLeft=null,matched=[],attempts=0,wrongId=null;
+function draw(){
+if(matched.length===IDIOMS.length){
+const sc=Math.round(IDIOMS.length/attempts*100);
+scores.match=Math.max(scores.match||0,Math.min(sc,100));
+app.innerHTML=resultHTML('All matched!',IDIOMS.length,attempts,'matches in');
+$('retry').addEventListener('click',renderMatch);
+$('toMenu').addEventListener('click',renderMenu);
+return;
+}
+app.innerHTML=topBarHTML('Match',matched.length/IDIOMS.length)+`
+<div class="match-grid">
+<div class="match-col">${left.map(it=>{
+const done=matched.includes(it.id);
+const sel=selLeft===it.id;
+return`<button class="match-btn${done?' done':''}${sel?' sel':''}" data-lid="${it.id}" style="--ac:${it.color};font-weight:700">${it.text}</button>`;
+}).join('')}</div>
+<div class="match-col">${right.map(it=>{
+const done=matched.includes(it.id);
+const wr=wrongId===it.id;
+return`<button class="match-btn right-col${done?' done':''}${wr?' wrong-flash':''}" data-rid="${it.id}">${it.text}</button>`;
+}).join('')}</div>
+</div>`;
+attachBack();
+app.querySelectorAll('[data-lid]').forEach(b=>b.addEventListener('click',()=>{
+if(matched.includes(+b.dataset.lid))return;
+selLeft=+b.dataset.lid;draw();
+}));
+app.querySelectorAll('[data-rid]').forEach(b=>b.addEventListener('click',()=>{
+if(selLeft===null||matched.includes(+b.dataset.rid))return;
+attempts++;
+if(selLeft===+b.dataset.rid){matched.push(selLeft);selLeft=null;draw();}
+else{wrongId=+b.dataset.rid;draw();setTimeout(()=>{wrongId=null;selLeft=null;draw();},600);}
+}));
+}
+draw();
+}
+
+// ─── FILL THE BLANK ───
+function renderFillBlank(){
+let deck=shuffle(IDIOMS),idx=0,correct=0,status=null;
+function gapSentence(item){
+const phrase=item.phrase.replace(/\(.*?\)/g,'').trim().toLowerCase();
+const words=phrase.split(' ');
+let result=item.exEn;
+for(const w of words){
+const re=new RegExp('\\b'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\w*\\b','gi');
+result=result.replace(re,'___');
+}
+if(result===item.exEn){
+const longest=words.reduce((a,b)=>a.length>=b.length?a:b,'');
+result=result.replace(new RegExp('\\b'+longest+'\\b','gi'),'___');
+}
+return result;
+}
+function draw(){
+if(idx>=deck.length){
+scores.fillblank=Math.max(scores.fillblank||0,Math.round(correct/deck.length*100));
+app.innerHTML=resultHTML('Fill the gap — done!',correct,deck.length);
+$('retry').addEventListener('click',renderFillBlank);
+$('toMenu').addEventListener('click',renderMenu);
+return;
+}
+const c=deck[idx];
+const answer=c.phrase.replace(/\(.*?\)/g,'').trim().toLowerCase();
+app.innerHTML=topBarHTML('Fill the gap',idx/deck.length)+`
+<div class="quiz-card">
+<div class="quiz-hint">Какая идиома здесь пропущена?</div>
+<div class="gap-sentence">${gapSentence(c)}</div>
+<div class="quiz-hint" style="margin-bottom:20px">Hint: ${c.meaning}</div>
+<input class="input-field${status==='correct'?' correct':''}${status==='wrong'?' wrong':''}" id="ans" placeholder="Type the idiom..." ${status?'disabled':''}>
+${status==='wrong'?`<div class="answer-reveal">Answer: <strong>${c.phrase}</strong></div>`:''}
+<div style="margin-top:16px">
+${!status?`<button class="btn btn-dark btn-full" id="checkBtn">Check</button>`
+:`<button class="btn btn-full" id="nextBtn" style="background:${status==='correct'?'#1A9E75':'#E85D3A'};color:#fff">Next →</button>`}
+</div>
+</div>${counterHTML(idx+1,deck.length)}`;
+attachBack();
+const inp=$('ans');
+if(!status){
+inp.focus();
+const checkFn=()=>{
+const v=inp.value.trim().toLowerCase().replace(/['']/g,"'");
+const t=answer.replace(/['']/g,"'");
+const tw=t.split(' '),iw=v.split(' ');
+const overlap=iw.filter(w=>tw.includes(w)).length;
+if(v===t||overlap>=Math.ceil(tw.length*.7)){status='correct';correct++;}
+else{status='wrong';}
+draw();
+};
+$('checkBtn').addEventListener('click',()=>{if(inp.value.trim())checkFn();});
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&inp.value.trim())checkFn();});
+}else{
+$('nextBtn').addEventListener('click',()=>{idx++;status=null;draw();});
+}
+}
+draw();
+}
+
+// ─── QUIZ ───
+function renderQuiz(){
+let deck=shuffle(IDIOMS),idx=0,correct=0,selected=null,options=[];
+function genOptions(){
+const others=shuffle(IDIOMS.filter(it=>it.phrase!==deck[idx].phrase)).slice(0,3);
+options=shuffle([deck[idx],...others]);
+}
+function draw(){
+if(idx>=deck.length){
+scores.quiz=Math.max(scores.quiz||0,Math.round(correct/deck.length*100));
+app.innerHTML=resultHTML('Quiz complete!',correct,deck.length);
+$('retry').addEventListener('click',renderQuiz);
+$('toMenu').addEventListener('click',renderMenu);
+return;
+}
+const c=deck[idx];
+if(!selected)genOptions();
+app.innerHTML=topBarHTML('Quiz',idx/deck.length)+`
+<div class="quiz-card">
+<div class="quiz-hint">Какая идиома означает:</div>
+<div class="quiz-q">${c.meaning}</div>
+<div class="quiz-opts">${options.map(o=>{
+let cls='quiz-opt';
+if(selected){
+if(o.phrase===c.phrase)cls+=' correct';
+else if(o.phrase===selected)cls+=' wrong';
+}
+return`<button class="${cls}" data-ph="${o.phrase}">${o.phrase}</button>`;
+}).join('')}</div>
+${selected?`<div style="margin-top:16px"><div style="font-size:14px;font-style:italic;color:#5A5550;margin-bottom:12px">${c.exEn}</div>
+<button class="btn btn-dark btn-full" id="nextBtn">Next →</button></div>`:''}
+</div>${counterHTML(idx+1,deck.length)}`;
+attachBack();
+if(!selected){
+app.querySelectorAll('.quiz-opt').forEach(b=>b.addEventListener('click',()=>{
+selected=b.dataset.ph;
+if(selected===c.phrase)correct++;
+draw();
+}));
+}else{
+$('nextBtn').addEventListener('click',()=>{idx++;selected=null;draw();});
+}
+}
+draw();
+}
+
+renderMenu();
+</script>
+</body>
+</html>
